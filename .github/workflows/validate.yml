@@ -16,3 +16,69 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/validate-lyrics.js
+
+  # Mirrors .githooks/pre-commit for edits made directly on GitHub, where the
+  # local hook never runs: rebuild data/songs.json, bump the cache version,
+  # and commit the result back to main. Pushes made with GITHUB_TOKEN do not
+  # trigger further workflow runs, so this cannot loop.
+  build-index:
+    needs: validate
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: build-index
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild index, bump version, push
+        env:
+          # bump-version.js dates tokens from the local clock; match the
+          # author's timezone so the bot never reuses an earlier day's token.
+          TZ: Asia/Kolkata
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # A push from a machine with the pre-commit hook enabled has already
+          # rebuilt the index and bumped the version — don't bump twice.
+          already_bumped=false
+          if git cat-file -e "$BEFORE" 2>/dev/null &&
+             git diff "$BEFORE" "$AFTER" -- CLAUDE.md | grep -q '^+Current version:'; then
+            already_bumped=true
+          fi
+
+          # Always work from the latest main so the pushed index reflects every
+          # lyric file on it; on a rejected push, start over from the new tip.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/validate-lyrics.js
+            node scripts/build-index.js
+
+            if git diff --quiet -- data/songs.json && [ "$already_bumped" = true ]; then
+              echo "Index up to date and version already bumped — nothing to do."
+              exit 0
+            fi
+
+            # Bump even when songs.json is unchanged: lyric bodies are fetched
+            # as data/lyrics/<id>.json?v=…, so a text-only edit still needs a
+            # new token for browsers to drop their cached copy.
+            node scripts/bump-version.js
+            git add -- data/songs.json *.html assets/js/*.js CLAUDE.md
+            git commit -m "Rebuild song index and bump version (automated)"
+
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt) — main moved; retrying."
+          done
+          exit 1
