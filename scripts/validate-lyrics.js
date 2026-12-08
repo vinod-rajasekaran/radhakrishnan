@@ -13,6 +13,16 @@ const LYRICS_DIR = path.join(__dirname, '../data/lyrics');
 // throws and breaks the whole modal.
 const REQUIRED_SECTION_FIELDS = ['ta', 'translit', 'en'];
 
+// "collection" must match a key the Audio page renders, or the song silently
+// disappears from audio.html. Keys are read from audio.js (single source).
+const AUDIO_JS = fs.readFileSync(path.join(__dirname, '../assets/js/audio.js'), 'utf8');
+const COLLECTIONS_BLOCK = (AUDIO_JS.match(/const COLLECTIONS = \[([\s\S]*?)\n  \];/) || [])[1] || '';
+const COLLECTION_KEYS = [...COLLECTIONS_BLOCK.matchAll(/key:\s*'([^']+)'/g)].map(m => m[1]);
+if (!COLLECTION_KEYS.length) {
+  console.error('validate-lyrics: could not read COLLECTIONS keys from assets/js/audio.js');
+  process.exit(1);
+}
+
 const files = fs.readdirSync(LYRICS_DIR).filter(f => f.endsWith('.json')).sort();
 const errors = [];
 
@@ -29,6 +39,9 @@ for (const file of files) {
   }
 
   if (!song.id) errors.push(`${file}: missing "id"`);
+  if (song.collection != null && !COLLECTION_KEYS.includes(song.collection)) {
+    errors.push(`${file}: unknown "collection" "${song.collection}" — expected one of: ${COLLECTION_KEYS.join(', ')}`);
+  }
   if (!Array.isArray(song.sections) || song.sections.length === 0) {
     errors.push(`${file}: missing or empty "sections"`);
     continue;

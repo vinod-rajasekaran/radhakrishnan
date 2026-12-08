@@ -23,6 +23,13 @@
       subtitle: 'Music composed and rendered by Bhavadhaarini Anantharaman',
       btnClass: 'btn btn-peacock',
     },
+    {
+      key:      'sangeetha',
+      label:    'Recordings',
+      name:     'Songs from recording sessions',
+      subtitle: 'Music composed and rendered by Sangeetha Swaminathan',
+      btnClass: 'btn btn-peacock',
+    },
   ];
 
   /* ── Section builder ──────────────────────────────────────── */
@@ -77,7 +84,7 @@
     document.body.classList.add('modal-open');
     modalClose.focus();
 
-    fetch(`data/lyrics/${id}.json?v=20261208a`)
+    fetch(`data/lyrics/${id}.json?v=20261208b`)
       .then(r => r.json())
       .then(song => {
         modalMeta.innerHTML = SiteShared.buildModalMeta(song);
@@ -111,7 +118,7 @@
   const container = document.getElementById('audio-sections');
   if (!container) return;
 
-  fetch('data/songs.json?v=20261208a')
+  fetch('data/songs.json?v=20261208b')
     .then(r => r.json())
     .then(data => {
       const audioSongs = data.songs.filter(s => s.collection);

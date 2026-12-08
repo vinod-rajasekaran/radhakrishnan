@@ -1591,6 +1591,7 @@ body[data-page="books"] .page-sub { margin-bottom: 8px; max-width: 700px; }
 }
 .audio-collection-label.live { color: var(--peacock); }
 .audio-collection-label.dance { color: var(--magenta); }
+.audio-collection-label.sangeetha { color: var(--turmeric-deep); }
 .audio-collection-name {
   font-family: 'Fraunces', serif;
   font-weight: 700;
