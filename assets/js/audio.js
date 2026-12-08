@@ -17,7 +17,7 @@
       btnClass: 'btn btn-magenta',
     },
     {
-      key:      'live',
+      key:      'live-bhavadhaarini',
       label:    'Recordings',
       name:     'Songs from recording sessions',
       subtitle: 'Music composed and rendered by Bhavadhaarini Anantharaman',
@@ -84,7 +84,7 @@
     document.body.classList.add('modal-open');
     modalClose.focus();
 
-    fetch(`data/lyrics/${id}.json?v=20261208c`)
+    fetch(`data/lyrics/${id}.json?v=20261208d`)
       .then(r => r.json())
       .then(song => {
         modalMeta.innerHTML = SiteShared.buildModalMeta(song);
@@ -118,7 +118,7 @@
   const container = document.getElementById('audio-sections');
   if (!container) return;
 
-  fetch('data/songs.json?v=20261208c')
+  fetch('data/songs.json?v=20261208d')
     .then(r => r.json())
     .then(data => {
       const audioSongs = data.songs.filter(s => s.collection);

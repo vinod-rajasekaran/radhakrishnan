@@ -1589,7 +1589,7 @@ body[data-page="books"] .page-sub { margin-bottom: 8px; max-width: 700px; }
   margin: 0 0 6px;
   display: block;
 }
-.audio-collection-label.live { color: var(--peacock); }
+.audio-collection-label.live-bhavadhaarini { color: var(--peacock); }
 .audio-collection-label.dance { color: var(--magenta); }
 .audio-collection-label.live-sangeetha { color: var(--turmeric-deep); }
 .audio-collection-name {
