@@ -27,7 +27,8 @@
     ],
     "singers": [
       "Asha Ramesh",
-      "Bhavadhaarini Anantharaman"
+      "Bhavadhaarini Anantharaman",
+      "Sangeetha Swaminathan"
     ]
   },
   "songs": [
@@ -1941,7 +1942,11 @@
       ],
       "excerpt": "சரணாகதி அடைந்தேன் சகம் புகழும்",
       "volume": 2,
-      "audio": null
+      "singer": "Sangeetha Swaminathan",
+      "collection": "Audio",
+      "audio": "assets/audio/sangeetha_saranagathi.mp3",
+      "ragam": "Bindhu Malini",
+      "talam": "Adi"
     },
     {
       "id": "160",
