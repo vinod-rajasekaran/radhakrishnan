@@ -246,7 +246,11 @@
       ],
       "excerpt": "வக்ஷஸ்தல ஸ்திதே வாஞ்சிதார்த்த பலதாயகி(யே)",
       "volume": 1,
-      "audio": "assets/audio/vakshasthalasthithe.mp3"
+      "singer": "Bhavadhaarini Anantharaman",
+      "collection": "live-bhavadhaarini",
+      "audio": "assets/audio/bhavadhaarini_vakshasthalasthithe.mp3",
+      "ragam": "Vanaspathi",
+      "talam": "Adi"
     },
     {
       "id": "019",

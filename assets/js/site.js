@@ -417,7 +417,7 @@ function updateModalDeityBanner(deity) {
   if (!banner) return;
   const meta = DEITY_META[deity];
   if (meta && meta.image) {
-    img.src = meta.image + '?v=20261209a';
+    img.src = meta.image + '?v=20261209b';
     img.alt = deity;
     nameEl.textContent = deity;
     taEl.textContent   = meta.ta;
