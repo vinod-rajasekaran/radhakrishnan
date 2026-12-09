@@ -718,7 +718,11 @@
       ],
       "excerpt": "கண்ணால் நோக்கிடின் எங்கேயுன் செங்கமல மேனியும்",
       "volume": 1,
-      "audio": null
+      "singer": "Bhavadhaarini Anantharaman",
+      "collection": "live-bhavadhaarini",
+      "audio": null,
+      "ragam": "Kapi",
+      "talam": "Adi"
     },
     {
       "id": "057",
