@@ -662,7 +662,11 @@
       ],
       "excerpt": "சர்வ வியாபனே சதாசிவ சம்போ",
       "volume": 1,
-      "audio": "assets/audio/sarva_vyapane.mp3"
+      "singer": "Bhavadhaarini Anantharaman",
+      "collection": "live-bhavadhaarini",
+      "audio": "assets/audio/sarva_vyapane.mp3",
+      "ragam": "Hamsanandhi",
+      "talam": "Adi"
     },
     {
       "id": "053",
