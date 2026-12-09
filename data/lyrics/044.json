@@ -8,7 +8,7 @@
   ],
   "excerpt": "கலீர் கலீர் என கால் சிலம்பொலிக்க",
   "volume": 1,
-  "audio": null,
+  "audio": "assets/audio/kaleer_kaleer.mp3",
   "sections": [
     {
       "label": "Pallavi",
@@ -29,5 +29,9 @@
       "en": "Please help us obtain intellect which cannot be purchased or destroyed, even by the waves of a rough sea. Help us obtain those art forms that cannot be melted even if thrown into a furnace, and catch these divine arts with ease, as though we were throwing a simple net over them."
     }
   ],
-  "notes": null
+  "notes": null,
+  "singer": "Bhavadhaarini Anantharaman",
+  "collection": "live-bhavadhaarini",
+  "ragam": "Nagaswarali",
+  "talam": "Adi"
 }
