@@ -1570,6 +1570,7 @@ body[data-page="books"] .page-sub { margin-bottom: 8px; max-width: 700px; }
   padding: 48px 24px;
 }
 .audio-section + .audio-section { border-top: 1px solid var(--line); }
+.audio-section + .audio-section--continued { border-top: none; padding-top: 8px; }
 .audio-section .song-grid { max-width: none; margin: 0; padding: 0; }
 .audio-section-head {
   display: flex;
@@ -1591,7 +1592,6 @@ body[data-page="books"] .page-sub { margin-bottom: 8px; max-width: 700px; }
 }
 .audio-collection-label.live-bhavadhaarini { color: var(--peacock); }
 .audio-collection-label.dance { color: var(--magenta); }
-.audio-collection-label.live-sangeetha { color: var(--turmeric-deep); }
 .audio-collection-name {
   font-family: 'Fraunces', serif;
   font-weight: 700;

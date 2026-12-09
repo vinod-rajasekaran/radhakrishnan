@@ -25,8 +25,9 @@
     },
     {
       key:      'live-sangeetha',
-      label:    'Recordings',
-      name:     'Songs from recording sessions',
+      // Continues the "Recordings" group above: no repeated label/heading,
+      // just the singer line and cards.
+      continues: true,
       subtitle: 'Music composed and rendered by Sangeetha Swaminathan',
       btnClass: 'btn btn-peacock',
     },
@@ -35,14 +36,17 @@
   /* ── Section builder ──────────────────────────────────────── */
   function buildSection(col, songs) {
     const section = document.createElement('section');
-    section.className = 'audio-section';
+    section.className = col.continues ? 'audio-section audio-section--continued' : 'audio-section';
     section.setAttribute('aria-labelledby', `${col.key}-heading`);
+    const head = col.continues
+      ? `<p class="audio-collection-by" id="${col.key}-heading">${col.subtitle}</p>`
+      : `<span class="audio-collection-label${col.key !== 'cd' ? ' ' + col.key : ''}">${col.label}</span>
+          <h2 class="audio-collection-name" id="${col.key}-heading">${col.name}</h2>
+          <p class="audio-collection-by">${col.subtitle}</p>`;
     section.innerHTML = `
       <div class="audio-section-head">
         <div>
-          <span class="audio-collection-label${col.key !== 'cd' ? ' ' + col.key : ''}">${col.label}</span>
-          <h2 class="audio-collection-name" id="${col.key}-heading">${col.name}</h2>
-          <p class="audio-collection-by">${col.subtitle}</p>
+          ${head}
         </div>
       </div>
       <div class="song-grid" role="group"></div>`;
@@ -84,7 +88,7 @@
     document.body.classList.add('modal-open');
     modalClose.focus();
 
-    fetch(`data/lyrics/${id}.json?v=20261209b`)
+    fetch(`data/lyrics/${id}.json?v=20261209c`)
       .then(r => r.json())
       .then(song => {
         modalMeta.innerHTML = SiteShared.buildModalMeta(song);
@@ -118,7 +122,7 @@
   const container = document.getElementById('audio-sections');
   if (!container) return;
 
-  fetch('data/songs.json?v=20261209b')
+  fetch('data/songs.json?v=20261209c')
     .then(r => r.json())
     .then(data => {
       const audioSongs = data.songs.filter(s => s.collection);
