@@ -458,7 +458,11 @@
       ],
       "excerpt": "பர்வத நிலையே பாச விமோசன தயிதே",
       "volume": 1,
-      "audio": "assets/audio/parvatha_nilaye.mp3"
+      "singer": "Bhavadhaarini Anantharaman",
+      "collection": "live-bhavadhaarini",
+      "audio": "assets/audio/parvatha_nilaye.mp3",
+      "ragam": "Ranjani",
+      "talam": "Adi"
     },
     {
       "id": "036",
