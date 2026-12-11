@@ -1,7 +1,7 @@
 /* lyrics.js — song grid, search/filter, modal */
 
 (function () {
-  const SONGS_URL = 'data/songs.json?v=20261210f';
+  const SONGS_URL = 'data/songs.json?v=20261211a';
 
   let allSongs   = [];
   let allMeta    = {};
@@ -504,7 +504,7 @@
     if (song.sections) {
       SiteShared.renderLyrics(song, modalBody, modalLoading);
     } else {
-      fetch(`data/lyrics/${song.id}.json?v=20261210f`)
+      fetch(`data/lyrics/${song.id}.json?v=20261211a`)
         .then(r => r.json())
         .then(full => SiteShared.renderLyrics(full, modalBody, modalLoading))
         .catch(() => {
